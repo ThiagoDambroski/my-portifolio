@@ -1,14 +1,16 @@
-import { useMemo, useState } from "react";
+import { projectText } from "../../translation";
+import { useLanguage } from "../../Language";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { projectData } from "../../ProjectData";
 import "./newPage1.css";
 
-function NewPage1() {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [selectedProject, setSelectedProject] = useState(null);
+function NewPage1({ project: original, onOpen, activeFilter, setActiveFilter, limit }) {
+  const { t, pt } = useLanguage();
+  const selectedProject = useMemo(() => original && projectText(original, pt), [original, pt]);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const filters = [
-    { label: "All", value: "all" },
+    { label: t("All", "Todos"), value: "all" },
     { label: "Full Stack", value: "fullstack" },
     { label: "Front End", value: "frontend" },
     { label: "Back End", value: "backend" }
@@ -46,18 +48,6 @@ function NewPage1() {
     return "Project";
   };
 
-  const openProject = (project) => {
-    setSelectedProject(project);
-    setActiveImageIndex(0);
-    document.body.classList.add("no-scroll");
-  };
-
-  const closeProject = () => {
-    setSelectedProject(null);
-    setActiveImageIndex(0);
-    document.body.classList.remove("no-scroll");
-  };
-
   const nextImage = () => {
     if (!selectedProject) {
       return;
@@ -86,26 +76,115 @@ function NewPage1() {
     return null;
   };
 
-  return (
-    <section className="newPage1-page">
-      <div className="projects-section-header">
-        <h1>Projects</h1>
+  const viewer = useRef(null);
 
-        <div className="projects-title-code">
-          <span className="projects-line-number">1</span>
-          <span className="projects-keyword">const</span>
-          <span className="projects-variable">projects</span>
-          <span className="projects-operator">=</span>
-          <span className="projects-bracket">[</span>
-          <span className="projects-string">portfolio</span>
-          <span className="projects-bracket">]</span>
+  useEffect(() => {
+    viewer.current?.focus({ preventScroll: true });
+  }, [selectedProject]);
+
+  if (selectedProject) {
+    return (
+      <section className="viewer" tabIndex={-1} ref={viewer} onKeyDown={event => {
+        if (event.key === "ArrowRight") nextImage();
+        if (event.key === "ArrowLeft") previousImage();
+        if (event.key === "Escape") onOpen(null);
+      }}>
+        <button className="back-grid" onClick={() => onOpen(null)}>{t("← All projects", "← Todos os projetos")}</button>
+        <div className="project-lightbox-content">
+          <div className="project-lightbox-media">
+            <button
+              type="button"
+              className="project-media-arrow"
+              aria-label={t("Previous image", "Imagem anterior")} onClick={previousImage}
+            >
+              {"<"}
+            </button>
+
+            <img
+              key={activeImageIndex} src={selectedProject.images[activeImageIndex]}
+              alt={selectedProject.title}
+              className="project-lightbox-image"
+            />
+
+            <button
+              type="button"
+              className="project-media-arrow"
+              aria-label={t("Next image", "Imagem seguinte")} onClick={nextImage}
+            >
+              {">"}
+            </button>
+          </div>
+
+          <div className="project-image-dots">
+            {selectedProject.images.map((image, index) => (
+              <button
+                key={`${image}-${index}`}
+                type="button"
+                className={`project-image-dot ${
+                  activeImageIndex === index ? "active" : ""
+                }`}
+                onClick={() => setActiveImageIndex(index)}
+                aria-label={t("Open project image ", "Abrir imagem ") + (index + 1)}
+              ></button>
+            ))}
+          </div>
+
+          <div className="project-lightbox-info">
+            <span className="project-lightbox-type">
+              {getProjectType(selectedProject.type)}
+            </span>
+
+            <h3>{selectedProject.title}</h3>
+
+            <p>{selectedProject.description}</p>
+
+            <div className="project-links">
+              {selectedProject.gitLink && (
+                <a
+                  href={selectedProject.gitLink}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              )}
+
+              {getSiteLink(selectedProject) && (
+                <a
+                  href={getSiteLink(selectedProject)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Live Project", "Abrir site")}
+                </a>
+              )}
+            </div>
+          </div>
+
+          {selectedProject.youtubeID && (
+            <div className="project-video">
+              <h4>{selectedProject.videoTitle || "Project Video"}</h4>
+
+              <iframe
+                src={`https://www.youtube.com/embed/${selectedProject.youtubeID}`}
+                title={selectedProject.videoTitle || selectedProject.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          )}
         </div>
-      </div>
+      </section>
+    );
+  }
 
+  return (
+    <section id="projects" className="newPage1-page">
+      <h2 className="section-title">{t("Projects", "Projetos")}</h2>
       <div className="projects-filters">
         {filters.map((filter) => (
           <button
-            key={filter.value}
+            key={filter.value} aria-pressed={activeFilter === filter.value}
             type="button"
             className={`projects-filter ${
               activeFilter === filter.value ? "active" : ""
@@ -118,12 +197,12 @@ function NewPage1() {
       </div>
 
       <div className="projects-grid">
-        {filteredProjects.map((project, index) => (
+        {filteredProjects.slice(0, limit).map(item => projectText(item, pt)).map((project, index) => (
           <button
             key={project.id}
             type="button"
             className="project-card"
-            onClick={() => openProject(project)}
+            onClick={() => onOpen(projectData.find(item => item.id === project.id))}
           >
             <div className="project-card-top">
               <span className="project-number">
@@ -135,7 +214,7 @@ function NewPage1() {
 
             <div className="project-image-wrapper">
               <img
-                src={project.images[0]}
+                loading="lazy" src={project.images[0]}
                 alt={project.title}
                 className="project-preview-image"
               />
@@ -158,121 +237,13 @@ function NewPage1() {
             </div>
 
             <div className="project-card-footer">
-              <span>openProject()</span>
-              <span>{"->"}</span>
+              <span>{t("View project", "Ver projeto")}</span>
+              <span>↗</span>
             </div>
           </button>
         ))}
       </div>
 
-      {selectedProject && (
-        <div className="project-lightbox">
-          <div className="project-lightbox-panel">
-            <div className="project-lightbox-header">
-              <div className="projects-window-controls">
-                <span className="projects-dot projects-dot-red"></span>
-                <span className="projects-dot projects-dot-yellow"></span>
-                <span className="projects-dot projects-dot-green"></span>
-              </div>
-
-              <span>{selectedProject.title}</span>
-
-              <button
-                type="button"
-                className="project-lightbox-close"
-                onClick={closeProject}
-              >
-                close
-              </button>
-            </div>
-
-            <div className="project-lightbox-content">
-              <div className="project-lightbox-media">
-                <button
-                  type="button"
-                  className="project-media-arrow"
-                  onClick={previousImage}
-                >
-                  {"<"}
-                </button>
-
-                <img
-                  src={selectedProject.images[activeImageIndex]}
-                  alt={selectedProject.title}
-                  className="project-lightbox-image"
-                />
-
-                <button
-                  type="button"
-                  className="project-media-arrow"
-                  onClick={nextImage}
-                >
-                  {">"}
-                </button>
-              </div>
-
-              <div className="project-image-dots">
-                {selectedProject.images.map((image, index) => (
-                  <button
-                    key={`${image}-${index}`}
-                    type="button"
-                    className={`project-image-dot ${
-                      activeImageIndex === index ? "active" : ""
-                    }`}
-                    onClick={() => setActiveImageIndex(index)}
-                    aria-label={`Open project image ${index + 1}`}
-                  ></button>
-                ))}
-              </div>
-
-              <div className="project-lightbox-info">
-                <span className="project-lightbox-type">
-                  {getProjectType(selectedProject.type)}
-                </span>
-
-                <h3>{selectedProject.title}</h3>
-
-                <p>{selectedProject.description}</p>
-
-                <div className="project-links">
-                  {selectedProject.gitLink && (
-                    <a
-                      href={selectedProject.gitLink}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      GitHub
-                    </a>
-                  )}
-
-                  {getSiteLink(selectedProject) && (
-                    <a
-                      href={getSiteLink(selectedProject)}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live Project
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              {selectedProject.youtubeID && (
-                <div className="project-video">
-                  <h4>{selectedProject.videoTitle || "Project Video"}</h4>
-
-                  <iframe
-                    src={`https://www.youtube.com/embed/${selectedProject.youtubeID}`}
-                    title={selectedProject.videoTitle || selectedProject.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

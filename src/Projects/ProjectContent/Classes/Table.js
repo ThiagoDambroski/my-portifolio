@@ -1,8 +1,10 @@
+import { useLanguage } from "../../../Language";
 function Table({ data, dataType }) {
+  const { t } = useLanguage();
   const headers =
     dataType === "methods"
-      ? ["Method", "URL", "Description"]
-      : ["Type", "Property Name", "Description"];
+      ? [t("Method", "Método"), "URL", t("Description", "Descrição")]
+      : [t("Type", "Tipo"), t("Property Name", "Propriedade"), t("Description", "Descrição")];
 
   return (
     <table>

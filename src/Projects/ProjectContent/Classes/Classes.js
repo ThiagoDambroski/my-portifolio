@@ -1,3 +1,4 @@
+import { useLanguage } from "../../../Language";
 import { Fragment, useState } from "react";
 import TitleCode from "../../../Home/Page1/TitleCode";
 import gitIcon from "../../../assets/images/icon/contact icon/github.png";
@@ -6,6 +7,7 @@ import Table from "./Table";
 import "./classes.css";
 
 function Classes({ item, lineNumber }) {
+  const { t } = useLanguage();
   const informationPage = item.informationPage;
   const [isListVisible, setListVisible] = useState(
     Array(informationPage.classes.length).fill(false)
@@ -55,13 +57,13 @@ function Classes({ item, lineNumber }) {
                     />
                   )}
 
-                  <h2>Properties</h2>
+                  <h2>{t("Properties", "Propriedades")}</h2>
                   <Table
                     data={informationPage.properties[index]}
                     dataType="properties"
                   />
 
-                  <h2>Methods</h2>
+                  <h2>{t("Methods", "Métodos")}</h2>
                   <Table
                     data={informationPage.methods[index]}
                     dataType="methods"
@@ -77,7 +79,7 @@ function Classes({ item, lineNumber }) {
         <div className="project-content-button-code">
           <img src={gitIcon} alt="GitHub" />
           <a href={item.gitLink} target="_blank" rel="noreferrer">
-            Full Code
+            {t("Full Code", "Código completo")}
           </a>
         </div>
       )}

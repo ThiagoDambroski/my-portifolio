@@ -1,0 +1,100 @@
+.languages {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: #101220;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+  font: 600 13px Space,sans-serif;
+}
+.languages button,.portfolio .ide-top .languages button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  color: #bfc3d6;
+  padding: 0;
+  border-radius: 6px;
+  min-width: 37px;
+  min-height: 31px;
+  display: grid;
+  place-items: center;
+}
+.languages button[aria-pressed=true],.portfolio .ide-top .languages button[aria-pressed=true] {
+  background: #b0abff;
+  color: #0c0d19;
+}
+.profile-bar .languages { margin-left: auto; }
+.overview .profile-bar .profile-links { margin-left: auto; }
+.ide-top .languages { margin-left: 16px; }
+.portfolio .letter-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 9px;
+  color: #cfcdff;
+  font-size: 15px;
+}
+.portfolio .letter-link a:hover { color: white; text-decoration: underline; }
+.letter-link small { border: 1px solid #ffffff40; padding: 1px 5px; font: 11px IBM; border-radius: 4px; }
+html[lang=pt-PT] .overview .pitch h1 { font-size: min(7.25vw,98px); }
+html[lang=pt-PT] .overview .pitch p { font-size: clamp(16px,1.35vw,19px); }
+html[lang=pt-PT] .ide .actions a { padding-inline: 12px; gap: 8px; }
+html[lang=pt-PT] .ide .actions { flex-wrap: wrap; }
+html[lang=pt-PT] .overview .knot-hint { font-size: 11px; }
+.legacy-switch { padding: 10px 4vw; text-align: right; background: #10121d; }
+@media (max-width: 1060px) {
+  .overview .profile-bar { gap: 10px; }
+  .overview .profile-links { gap: 16px; }
+  .overview .profile-bar .dev-mode { padding: 10px; font-size: 13px; }
+  .overview .profile-bar .signature { font-size: 17px; }
+}
+@media (max-width: 960px) {
+  .overview .profile-bar { flex-wrap: wrap; padding: 15px 0; gap: 14px 8px; }
+  .overview .profile-bar .profile-links { order: 4; width: 100%; justify-content: space-around; }
+  .portfolio.ide .ide-top .search-trigger { left: 40%; width: 32%; }
+  html[lang=pt-PT] .overview .profile-actions a { padding-inline: 12px; }
+}
+@media (max-width: 800px) {
+  html[lang=pt-PT] .overview .pitch h1 { font-size: min(13.4vw,82px); }
+  .overview .pitch .letter-link a { margin-top: 0; }
+}
+@media (max-width: 620px) {
+  .overview .profile-bar .profile-links { width: auto; flex: 1; justify-content: space-between; gap: 5px; font-size: 13px; margin-right: 8px; }
+  .overview .profile-bar .dev-mode { order: 5; font-size: 12px; padding: 8px; }
+  .overview .profile-bar .languages { margin-left: auto; }
+  .overview .profile-bar { display: grid; grid-template-columns: 1fr auto; }
+  .overview .profile-bar .dev-mode { justify-self: end; }
+  .overview .profile-bar .profile-links { margin-left: 0; }
+  .portfolio.ide .ide-top .search-trigger { position: static; transform: none; width: auto; margin-left: 10px; font-size: 0; gap: 0; }
+  .portfolio .ide-top .search-trigger kbd { display: none; }
+  .ide-top .languages { margin-left: 8px; }
+  .ide-top .languages button { min-width: 31px; }
+  .portfolio .ide-top { padding-right: 6px; }
+  .ide .reach span { display: none; }
+}
+@media (max-width: 500px) {
+  .overview .profile-bar .dev-mode { font-size: 0; gap: 0; width: 40px; height: 36px; justify-content: center; }
+  .overview .profile-bar .profile-links { grid-column: 1 / -1; margin: 0; justify-content: space-around; }
+  .overview .profile-bar { grid-template-columns: 1fr auto auto; }
+  .overview .profile-bar .dev-mode { grid-row: 1; grid-column: 3; }
+  .overview .profile-bar .signature { font-size: 15px; }
+  .overview .profile-bar .languages button { min-width: 33px; }
+  html[lang=pt-PT] .overview .profile-actions { gap: 8px; }
+  html[lang=pt-PT] .overview .profile-actions a { font-size: 13px; gap: 6px; padding-inline: 9px; }
+}
+@media (max-width: 380px) {
+  .overview .profile-bar .signature img,.overview .profile-actions a:last-child svg { display: none; }
+  .overview .profile-bar .signature { font-size: 14px; }
+  .overview .profile-bar { column-gap: 4px; }
+  html[lang=pt-PT] .ide .actions a { font-size: 12px; padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  .portfolio.ide .ide-top .search-trigger { min-height: 34px; min-width: 34px; justify-content: center; }
+}
+@media (max-width: 380px) {
+  html[lang=pt-PT] .overview .knot-hint { font-size: 10px; }
+  html[lang=pt-PT] .overview .artwork .tones button { padding-inline: 10px; }
+}

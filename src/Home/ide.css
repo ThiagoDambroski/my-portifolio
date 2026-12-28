@@ -1,0 +1,183 @@
+.ide {
+  --chrome: #11131f;
+  --edge: #242737;
+  --muted: #9ea6be;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 49px minmax(0,1fr) 28px;
+  overflow: hidden;
+  color-scheme: dark;
+  scrollbar-color: #363b53 transparent;
+  scrollbar-width: thin;
+}
+.ide :is(.ide-top,.tree,.rail,.tab-strip,.pathbar,.console-pane,.statusbar,.quick) button,
+.ide .back-grid,.ide .shade {
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ide [hidden] { display: none !important; }
+.ide svg { flex-shrink: 0; stroke-width: 1.7; }
+.ide-top,.work-area,.tab-strip,.tab-strip > div,.pathbar,.console-title,.statusbar,.statusbar span,.root-name {
+  display: flex;
+  align-items: center;
+}
+.ide-top {
+  background: #141622;
+  border-bottom: 1px solid var(--edge);
+  padding-right: 22px;
+  color: #d3d8e8;
+  font-size: 14px;
+  position: relative;
+}
+.ide .ide-top .logo { font: 700 23px Space; color: white; letter-spacing: -2px; gap: 0; width: 56px; justify-content: center; }
+.logo span,.reach svg,.folder svg,.tree small { color: var(--accent); }
+.ide .ide-top .explorer-toggle { margin-left: 12px; }
+.explorer-toggle svg:last-child { display: none; }
+.ide .ide-top .search-trigger {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #bbc0d1;
+  background: #1d2030;
+  border: 1px solid #34374a;
+  border-radius: 7px;
+  width: min(390px,40%);
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.search-trigger kbd { font: 11px IBM; margin-left: auto; color: var(--muted); }
+.reach { margin-left: auto; }
+.work-area { position: relative; align-items: stretch; min-width: 0; }
+.rail,.tree { background: var(--chrome); border-right: 1px solid var(--edge); color: #c1c6da; }
+.rail { width: 56px; flex-shrink: 0; display: flex; flex-direction: column; background: #141622; }
+.ide .rail button { padding: 16px 0; justify-content: center; color: var(--muted); }
+.rail button[aria-pressed=true] { box-shadow: inset 2px 0 var(--accent); color: white; }
+.rail button:last-child { margin-top: auto; }
+.ide .shade { display: none; }
+.tree { flex: 0 0 224px; overflow: auto; font-size: 14px; padding-bottom: 20px; }
+.tree-title,.root-name,.console-title { font: 600 11px Space; letter-spacing: 1.3px; text-transform: uppercase; }
+.tree-title { padding: 16px 19px; color: var(--muted); }
+.root-name { gap: 6px; padding: 8px; margin-bottom: 6px; letter-spacing: .8px; color: #eef0ff; }
+.ide .tree button,.ide .tree a,.ide .quick button {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px 0 30px;
+  white-space: nowrap;
+}
+.ide .tree .folder { padding-left: 10px; gap: 6px; }
+.tree small { margin-left: auto; padding-right: 5px; }
+.tree a svg { color: #f58792; }
+.ide .nested button { padding-left: 50px; }
+.nested { position: relative; }
+.nested::before { content: ""; position: absolute; inset: 0 auto 0 37px; border-left: 1px solid #31374b; pointer-events: none; }
+.ide .tree button.current,.ide .quick .highlight { background: #292a47; color: white; }
+.ide :is(.tree,.rail,.quick) :is(button,a):hover { background: #232638; color: white; }
+.ide :is(.ide-top,.tab-strip,.statusbar,.pathbar) button:hover { color: white; }
+.workbench { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.tab-strip { flex-shrink: 0; overflow-x: auto; background: #10121e; scrollbar-width: none; }
+.tab-strip > div { background: #141723; border-right: 1px solid var(--edge); padding: 0 12px 0 16px; height: 42px; gap: 18px; font-size: 13px; color: #afb6ce; }
+.tab-strip .current { background: #090b13; color: white; box-shadow: inset 0 2px var(--accent); }
+.tab-strip button { white-space: nowrap; }
+.ide .tab-strip button:last-child { color: #898fa8; padding: 4px; }
+.tab-strip button:last-child:hover { background: #ffffff19; }
+.pathbar { font-size: 12px; height: 34px; flex-shrink: 0; color: var(--muted); padding: 0 20px; gap: 7px; border-bottom: 1px solid #ffffff0c; }
+.editor { flex: 1; min-height: 0; overflow: auto; container-type: inline-size; }
+.ide .intro { padding: 0 5.2cqw; min-height: 100%; display: flex; flex-direction: column; }
+.ide .hero { flex: 1; min-height: max(395px,44cqw); }
+.ide .identity { padding: 34px 0; }
+.ide .identity h1 { font-size: 8.5cqw; margin: 24px 0; }
+.ide .identity p { font-size: clamp(16px,1.66cqw,26px); }
+.ide .availability { font-size: 11px; }
+.ide .actions { margin-top: 32px; }
+.ide .actions a { height: 48px; font-size: 14px; padding: 0 18px; gap: 14px; }
+.ide .sculpture { width: 49%; right: -2%; }
+.ide .stack { min-height: 84px; border-bottom: 0; }
+.ide .stack span { font-size: clamp(14px,1.53cqw,22px); gap: 9px; }
+.ide .stack img { width: 26px; height: 26px; }
+.ide section { padding: 38px 4cqw; }
+.ide .section-title { font-size: clamp(30px,4cqw,50px); margin-bottom: 24px; }
+.ide .projects-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.ide .project-card { background: #111422; }
+.ide .project-card-title h3 { font-size: clamp(17px,1.65cqw,21px); }
+.ide .project-preview-image { object-position: center top; }
+.ide .viewer { max-width: 1040px; margin: auto; outline: none; }
+.ide .back-grid { color: var(--accent); }
+.ide .project-lightbox-content { padding: 22px 0; }
+.ide .project-lightbox-media { grid-template-columns: 36px minmax(0,1fr) 36px; }
+.ide .project-lightbox-image { max-height: 42dvh; }
+.ide .project-lightbox-info p { font-size: 16px; }
+.ide .project-links a { font-size: 15px; background: #282643; }
+.ide .about-avatar img { max-width: 100%; }
+.ide .contact-dock { padding: 65px 6cqw; }
+.console-pane { border-top: 1px solid #303346; background: #0e101a; font: 13px/1.7 IBM,monospace; color: #bbc2d8; }
+.console-title { gap: 8px; height: 36px; padding: 0 20px; color: #c7c5ff; }
+.console-title button { margin-left: auto; }
+.console-log { padding: 3px 20px 10px; height: clamp(72px,10dvh,140px); overflow: auto; overflow-wrap: anywhere; cursor: text; }
+.console-log b,.console-log label span { color: #b6a9ff; font-weight: normal; }
+.console-log form { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.console-log label { color: #70dfc2; }
+.console-log input { outline: none; min-width: 0; flex: 1; background: none; color: #edf2ff; border: 0; caret-color: #aea4ff; padding: 0; }
+.console-log form:focus-within { background: #ffffff06; }
+.statusbar { font: 12px Space; padding: 0 18px; gap: 20px; background: #272744; color: #e2e0ff; }
+.statusbar span { gap: 7px; }
+.statusbar span:nth-last-child(3) { margin-left: auto; }
+.quick { width: min(500px,92vw); margin: 12vh auto 0; padding: 0; border-radius: 12px; background: #171a29; border: 1px solid #40435a; }
+.quick::backdrop { background: #0305109c; backdrop-filter: blur(4px); }
+.quick > div { padding: 10px; }
+.quick input { width: 100%; padding: 10px; background: #0e111e; border: 1px solid var(--accent); border-radius: 5px; color: white; margin-bottom: 10px; }
+.results { max-height: 50dvh; overflow: auto; }
+.ide .quick button { font-size: 14px; padding-left: 10px; }
+@container (max-width: 935px) {
+  .ide .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ide .identity p span { display: block; }
+  .ide .stack span { flex-direction: column; }
+  .ide .about-main { flex-direction: column; }
+  .ide .actions a { padding: 0 12px; gap: 8px; }
+}
+@container (max-width: 690px) {
+  .ide .hero { flex-direction: column; min-height: auto; justify-content: center; }
+  .ide .identity { width: 100%; text-align: center; padding: 30px 0 0; }
+  .ide .identity h1 { font-size: min(15.7cqw,86px); margin: 18px 0; }
+  .ide .actions,.ide .availability { justify-content: center; }
+  .ide .actions { margin-top: 20px; gap: 10px; }
+  .ide .actions a { font-size: 13px; height: 44px; gap: 7px; padding: 0 10px; }
+  .ide .sculpture { position: relative; width: min(84%,330px); right: auto; margin: 10px auto; }
+  .ide .stack { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px 4px; padding: 18px 0; }
+  .ide .projects-grid { grid-template-columns: 1fr; max-width: 410px; }
+  .ide .project-lightbox-media { gap: 5px; }
+  .ide .project-card-title h3 { font-size: 19px; }
+}
+@media (max-width: 960px) {
+  .tree { position: absolute; inset: 0 auto 0 0; z-index: 5; width: 248px; }
+  .ide .shade { display: block; position: absolute; inset: 0; background: #03041198; z-index: 4; }
+  .rail,.explorer-toggle svg:first-child { display: none; }
+  .explorer-toggle svg:last-child { display: block; }
+  .ide .tree button,.ide .tree a { height: 38px; }
+}
+@media (max-width: 600px) {
+  .ide-top { padding-right: 13px; }
+  .ide .ide-top .explorer-toggle { margin-left: 0; }
+  .ide .ide-top .search-trigger { width: auto; padding: 5px 8px; left: 44%; }
+  .ide .reach { font-size: 12px; }
+  .reach svg,.search-trigger kbd,.statusbar span:nth-last-child(2) { display: none; }
+  .tab-strip > div { padding: 0 6px 0 10px; gap: 6px; font-size: 12px; }
+  .pathbar,.statusbar { padding: 0 10px; gap: 6px; font-size: 11px; }
+  .statusbar { gap: 12px; }
+  .console-log { font-size: 11px; padding: 0 10px; height: 84px; }
+}
+@media (max-width: 600px) {
+  .ide .sculpture { width: min(80%, 32dvh); }
+  .ide .stack { gap: 12px 4px; padding: 14px 0; }
+  .ide .stack span { font-size: 13px; gap: 4px; }
+  .ide .stack img { width: 22px; height: 22px; }
+}

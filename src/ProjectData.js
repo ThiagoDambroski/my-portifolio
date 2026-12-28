@@ -1,3 +1,4 @@
+import { localLab, baseLab } from "./Data/studioLabs";
 import lipsLabWebSite from "./Data/lipsLabWebSite.js";
 import backEnd from "./Data/backEndProject";
 import architectFrontEnd from "./Data/architectFrontEnd.js";
@@ -8,6 +9,8 @@ import clientManagerApp from "./Data/clientManagerApp.js";
 
 export const projectData = [
   lipsLabWebSite,
+  localLab,
+  baseLab,
   simpleWebBackEnd,
   architectFrontEnd,
   backEnd,

@@ -1,7 +1,9 @@
+import { useLanguage } from "../../../Language";
 import TitleCode from "../../../Home/Page1/TitleCode";
 import gitIcon from "../../../assets/images/icon/contact icon/github.png";
 
 function Components({ item }) {
+  const { t } = useLanguage();
   const informationPage = item.informationPage;
 
   return (
@@ -13,7 +15,7 @@ function Components({ item }) {
           rel="noreferrer"
           className="project-content-button"
         >
-          View project
+          {t("View project", "Ver projeto")}
         </a>
       )}
 
@@ -40,7 +42,7 @@ function Components({ item }) {
         <div className="project-content-button-code">
           <img src={gitIcon} alt="GitHub" />
           <a href={item.gitLink} target="_blank" rel="noreferrer">
-            Full Code
+            {t("Full Code", "Código completo")}
           </a>
         </div>
       )}

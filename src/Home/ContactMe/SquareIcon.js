@@ -24,11 +24,6 @@ function SquareIcon({ image, description, type }) {
       return;
     }
 
-    if (type === "upwork") {
-      openExternal("https://www.upwork.com/freelancers/~01e0c744d6b49b8eb6");
-      return;
-    }
-
     if (type === "youtube") {
       openExternal("https://www.youtube.com/@thiagodambroski5666");
     }

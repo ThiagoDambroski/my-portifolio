@@ -1,35 +1,36 @@
+import { roleText } from "../../translation";
+import { useLanguage } from "../../Language";
 import { useState } from "react";
 import "./experienceEducation.css";
 
-function ExperienceEducation() {
-  const data = [
+export const data = [
   {
     type: "job",
-    title: "Full-Stack Developer",
+    title: "Freelance Full-Stack Developer",
     place: "OTL Cinema Teatral Lisboa",
     date: "Nov 2025 - Present",
-    description: "Developed a full-stack website for a theatre play rental platform using React on the front end and Java on the back end."
+    description: "I’m building a video rental platform for recorded theatre performances. I develop the viewing experience in React and the rental services in Java and Spring Boot."
   },
   {
     type: "job",
-    title: "Full-Stack Developer",
-    place: "Lips-lab",
-    date: "Oct 2025 - Jan 2026",
-    description: "Developed a website for lipstick and gloss customization and sales, including an interactive real-time colour-changing system."
+    title: "Freelance Developer",
+    place: "Lips Lab",
+    date: "Oct 2025 - Present",
+    description: "I maintain a Shopify storefront and two tablet apps. Customers can preview lip colours in real time, and staff can tailor the product selection for each event."
   },
   {
     type: "job",
     title: "Back-End Developer Intern",
     place: "Reative",
     date: "Sep 2025 - Oct 2025",
-    description: "Worked on back-end development with Spring Boot, applying Domain-Driven Design principles to structure services and application domain logic."
+    description: "I separated business rules from application services in a Java and Spring Boot codebase using domain-driven design."
   },
   {
     type: "job",
     title: "Front-End Developer",
     place: "Miguel Silva - Saúde e Bem Estar",
     date: "Jan 2025 - Mar 2025",
-    description: "Developed a modern website for an osteopathy clinic using React and Vite, focused on user experience, fast interface performance and intuitive navigation."
+    description: "I built a React and Vite website for an osteopathy clinic, with a focus on fast page loads and simple navigation."
   },
   {
     type: "job",
@@ -54,12 +55,14 @@ function ExperienceEducation() {
   }
 ];
 
+function ExperienceEducation() {
+  const { t, pt } = useLanguage();
   const [filter, setFilter] = useState("job");
   const [page, setPage] = useState(0);
 
   const itemsPerPage = 2;
 
-  const filteredData = data.filter((item) => item.type === filter);
+  const filteredData = data.filter((item) => item.type === filter).map(item => roleText(item, pt));
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
 
@@ -74,27 +77,27 @@ function ExperienceEducation() {
   };
 
   return (
-    <section className="experience-education">
-      <h1>Experience && Education</h1>
+    <section id="experience" className="experience-education">
+      <h2 className="section-title">{t("Experience & education", "Experiência e formação")}</h2>
 
       <div className="filters">
         <button
           className={filter === "job" ? "active" : ""}
           onClick={() => changeFilter("job")}
         >
-          Jobs
+          {t("Jobs", "Emprego")}
         </button>
         <button
           className={filter === "education" ? "active" : ""}
           onClick={() => changeFilter("education")}
         >
-          Education
+          {t("Education", "Formação")}
         </button>
       </div>
 
       <div className="experience-education-list">
         {paginatedData.map((item, index) => (
-          <div className="experience-education-card" key={index}>
+          <div className="experience-education-card" key={item.place}>
             <div className="experience-education-code">
               <span className="line-number">{index + 1 + page * itemsPerPage}</span>
               <div>
@@ -112,7 +115,7 @@ function ExperienceEducation() {
             </div>
 
             <div className="experience-education-info">
-              <span>{item.type}</span>
+              <span>{item.type === "job" ? t("job", "emprego") : t("education", "formação")}</span>
               <h2>{item.title}</h2>
               <h3>{item.place}</h3>
               <p>{item.description}</p>
@@ -126,7 +129,7 @@ function ExperienceEducation() {
           onClick={() => setPage((p) => Math.max(p - 1, 0))}
           disabled={page === 0}
         >
-          Prev
+          {t("Prev", "Anterior")}
         </button>
 
         <span>{page + 1} / {totalPages}</span>
@@ -135,7 +138,7 @@ function ExperienceEducation() {
           onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
           disabled={page === totalPages - 1}
         >
-          Next
+          {t("Next", "Seguinte")}
         </button>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../Language";
 import { useEffect, useState } from "react";
 import "./about_me.scss";
 import thiago from "../../assets/images/thiago.jpg";
@@ -15,6 +16,7 @@ import tsIcon from "../../assets/images/icon/programs icon/ts.png";
 import cIcon from "../../assets/images/icon/programs icon/C_icon'.png"
 
 function AboutMe() {
+  const { t } = useLanguage();
   const [selectedSkill, setSelectedSkill] = useState("react");
   const [abilityPage, setAbilityPage] = useState(0);
 
@@ -24,14 +26,14 @@ function AboutMe() {
       abilities: [
         "Hooks",
         "Context API",
-        "Reusable UI",
+        t("Reusable UI", "Componentes reutilizáveis"),
         "React Router",
-        "Protected Routes",
-        "Controlled Forms",
-        "Conditional Rendering",
-        "State Management",
+        t("Protected Routes", "Rotas protegidas"),
+        t("Controlled Forms", "Formulários controlados"),
+        t("Conditional Rendering", "Renderização condicional"),
+        t("State Management", "Gestão de estado"),
         "Component Props",
-        "Modal UI"
+        t("Modal UI", "Janelas modais")
       ]
     },
 
@@ -39,15 +41,15 @@ function AboutMe() {
       icon: javaIcon,
       abilities: [
         "OOP",
-        "Collections",
-        "File Reading",
-        "CSV Parsing",
-        "Exception Handling",
-        "Unit Testing",
+        t("Collections", "Coleções"),
+        t("File Reading", "Leitura de ficheiros"),
+        t("CSV Parsing", "Leitura de CSV"),
+        t("Exception Handling", "Exceções"),
+        t("Unit Testing", "Testes unitários"),
         "JUnit 5",
         "Streams",
-        "Encapsulation",
-        "Class Design"
+        t("Encapsulation", "Encapsulamento"),
+        t("Class Design", "Desenho de classes")
       ]
     },
 
@@ -56,30 +58,30 @@ function AboutMe() {
       abilities: [
         "REST APIs",
         "Spring Security",
-        "JWT Auth",
-        "DTO Validation",
-        "Controllers",
-        "Services",
-        "Repositories",
+        t("JWT Auth", "Autenticação JWT"),
+        t("DTO Validation", "Validação de DTO"),
+        t("Controllers", "Controladores"),
+        t("Services", "Serviços"),
+        t("Repositories", "Repositórios"),
         "JPA",
         "Flyway",
-        "DDD Structure"
+        t("DDD Structure", "Estrutura DDD")
       ]
     },
 
     html: {
       icon: htmlIcon,
       abilities: [
-        "Semantic HTML",
-        "Forms",
-        "Links",
-        "Buttons",
-        "Lists",
-        "Images",
-        "Sections",
-        "Accessibility Basics",
-        "Page Structure",
-        "SEO Basics"
+        t("Semantic HTML", "HTML semântico"),
+        t("Forms", "Formulários"),
+        t("Links", "Ligações"),
+        t("Buttons", "Botões"),
+        t("Lists", "Listas"),
+        t("Images", "Imagens"),
+        t("Sections", "Secções"),
+        t("Accessibility Basics", "Acessibilidade"),
+        t("Page Structure", "Estrutura da página"),
+        t("SEO Basics", "Noções de SEO")
       ]
     },
 
@@ -89,13 +91,13 @@ function AboutMe() {
         "Flexbox",
         "Grid",
         "SCSS",
-        "Responsive Design",
-        "Animations",
-        "Hover Effects",
-        "Modals",
-        "Overlays",
-        "Gradients",
-        "Layout Fixes"
+        t("Responsive Design", "Design responsivo"),
+        t("Animations", "Animações"),
+        t("Hover Effects", "Efeitos ao passar o rato"),
+        t("Modals", "Janelas modais"),
+        t("Overlays", "Sobreposições"),
+        t("Gradients", "Gradientes"),
+        t("Layout Fixes", "Ajustes de layout")
       ]
     },
 
@@ -105,29 +107,29 @@ function AboutMe() {
         "Async",
         "DOM",
         "Fetch API",
-        "Events",
+        t("Events", "Eventos"),
         "Arrays",
-        "Objects",
-        "Modules",
-        "Form Logic",
-        "Filtering",
-        "Sorting"
+        t("Objects", "Objetos"),
+        t("Modules", "Módulos"),
+        t("Form Logic", "Lógica de formulários"),
+        t("Filtering", "Filtragem"),
+        t("Sorting", "Ordenação")
       ]
     },
 
     typeScript: {
       icon: tsIcon,
       abilities: [
-        "Types",
+        t("Types", "Tipos"),
         "Interfaces",
-        "Union Types",
-        "Typed Props",
-        "Typed State",
-        "DTO Types",
-        "API Types",
-        "Optional Fields",
+        t("Union Types", "Tipos de união"),
+        t("Typed Props", "Props tipadas"),
+        t("Typed State", "Estado tipado"),
+        t("DTO Types", "Tipos de DTO"),
+        t("API Types", "Tipos da API"),
+        t("Optional Fields", "Campos opcionais"),
         "Type Guards",
-        "Error Fixing"
+        t("Error Fixing", "Correção de erros")
       ]
     },
 
@@ -135,62 +137,62 @@ function AboutMe() {
       icon: pythonIcon,
       abilities: [
         "Scripting",
-        "File Handling",
-        "Automation",
-        "Data Parsing",
-        "Functions",
-        "Lists",
-        "Dictionaries",
-        "Loops",
-        "Basic Debugging",
-        "Problem Solving"
+        t("File Handling", "Ficheiros"),
+        t("Automation", "Automatização"),
+        t("Data Parsing", "Análise de dados"),
+        t("Functions", "Funções"),
+        t("Lists", "Listas"),
+        t("Dictionaries", "Dicionários"),
+        t("Loops", "Ciclos"),
+        t("Basic Debugging", "Depuração básica"),
+        t("Problem Solving", "Resolução de problemas")
       ]
     },
     c: {
       icon: cIcon,
       abilities: [
-        "Pointers",
-        "Memory Addresses",
+        t("Pointers", "Ponteiros"),
+        t("Memory Addresses", "Endereços de memória"),
         "Arrays",
         "Strings",
-        "Matrices",
+        t("Matrices", "Matrizes"),
         "Structs",
-        "Dynamic Memory",
-        "File Handling",
-        "Linked Lists",
-        "Debugging"
+        t("Dynamic Memory", "Memória dinâmica"),
+        t("File Handling", "Ficheiros"),
+        t("Linked Lists", "Listas ligadas"),
+        t("Debugging", "Depuração")
       ]
     },
 
     mysql: {
       icon: mySqlIcon,
       abilities: [
-        "Queries",
-        "Tables",
-        "Relations",
-        "Primary Keys",
-        "Foreign Keys",
+        t("Queries", "Consultas"),
+        t("Tables", "Tabelas"),
+        t("Relations", "Relações"),
+        t("Primary Keys", "Chaves primárias"),
+        t("Foreign Keys", "Chaves estrangeiras"),
         "Joins",
         "CRUD",
-        "Indexes",
-        "Schema Design",
-        "Migrations"
+        t("Indexes", "Índices"),
+        t("Schema Design", "Desenho do esquema"),
+        t("Migrations", "Migrações")
       ]
     },
 
     git: {
       icon: gitIcon,
       abilities: [
-        "Version Control",
+        t("Version Control", "Controlo de versões"),
         "Commits",
         "Branches",
         "GitHub",
         "GitHub Pages",
-        "Deployment",
-        "Merge Fixes",
-        "Repository Setup",
-        "Build Deploy",
-        "Project History"
+        t("Deployment", "Publicação"),
+        t("Merge Fixes", "Resolução de conflitos"),
+        t("Repository Setup", "Configuração do repositório"),
+        t("Build Deploy", "Compilação e publicação"),
+        t("Project History", "Histórico do projeto")
       ]
     }
   };
@@ -219,7 +221,8 @@ function AboutMe() {
   }
 
   return (
-    <section className="about-idle">
+    <section id="about" className="about-idle">
+      <h2 className="section-title">{t("About me", "Sobre mim")}</h2>
       <div className="about-main">
         <div className="about-avatar">
           <img src={thiago} alt="Thiago Dambroski" />
@@ -247,13 +250,13 @@ function AboutMe() {
             <div className="code-line">
               <span className="code-property">role</span>{" "}
               <span className="code-operator">=</span>{" "}
-              <span className="code-string">"Full-Stack Developer"</span>
+              <span className="code-string">"{t("Full-Stack Developer", "Programador Full-Stack")}"</span>
             </div>
 
             <div className="code-line">
               <span className="code-property">education</span>{" "}
               <span className="code-operator">=</span>{" "}
-              <span className="code-string">"Computer Engineering"</span>
+              <span className="code-string">"{t("Computer Engineering", "Engenharia Informática")}"</span>
             </div>
 
             <div className="code-line">
@@ -314,13 +317,10 @@ function AboutMe() {
 
       <div className="skill-dock">
         {Object.keys(skills).map((key) => (
-          <img
-            key={key}
-            src={skills[key].icon}
-            alt={key}
-            className={selectedSkill === key ? "active" : ""}
-            onClick={() => setSelectedSkill(key)}
-          />
+          <button type="button" key={key} aria-pressed={selectedSkill === key}
+            onClick={() => setSelectedSkill(key)}>
+            <img src={skills[key].icon} alt={key} className={selectedSkill === key ? "active" : ""} />
+          </button>
         ))}
       </div>
     </section>

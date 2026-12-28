@@ -1,0 +1,88 @@
+.portfolio .sculpture canvas {
+  display: block;
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.sculpture[data-paused="false"] canvas {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.sculpture[data-paused="false"] canvas:active { cursor: grabbing; }
+.knot-hint {
+  position: absolute;
+  bottom: 1%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  pointer-events: none;
+  font: 12px IBM, monospace;
+  color: #b7b9d1;
+}
+.knot-hint span:last-child { display: none; }
+.ide .knot-hint { display: none; }
+.overview .artwork .sculpture button,
+.overview .artwork .tones { height: 40px; bottom: 1%; }
+.overview .artwork .sculpture button { width: 40px; }
+.overview .artwork .tones { right: 46px; }
+.overview .artwork .tones button { padding: 12px 10px; }
+@media (pointer: coarse) {
+  .knot-hint span:first-child { display: none; }
+  .knot-hint span:last-child { display: inline; }
+  .overview .artwork .tones button { padding: 14px 13px; }
+  .overview .artwork .sculpture button { width: 44px; height: 44px; }
+  .overview .artwork .tones, .knot-hint { height: 44px; }
+}
+@media (max-width: 960px) {
+  .overview .headline { padding-bottom: 60px; }
+  .overview .artwork .sculpture button,
+  .overview .artwork .tones, .knot-hint { bottom: -34px; }
+}
+@media (max-width: 380px) {
+  .overview .headline .artwork { width: 100%; }
+  .knot-hint { font-size: 11px; }
+}
+.portfolio .sculpture .teapot-label[aria-haspopup] {
+  top: 5%;
+  bottom: auto;
+  right: 50%;
+  transform: translateX(50%);
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  align-items: center;
+  width: max-content; white-space: nowrap;
+  height: 40px;
+  font: 12px IBM, monospace;
+  color: #cbc9ff;
+  background: #101222bb;
+  border-radius: 22px;
+  padding: 0 15px;
+  z-index: 1;
+}
+.portfolio .teapot-label:hover { background: #282744; }
+.portfolio .teapot-story {
+  margin: auto;
+  width: min(92vw,510px);
+  max-height: 85dvh;
+  border: 1px solid #444563;
+  border-radius: 18px;
+  padding: 0;
+  background: #111421;
+  color: #f6f7ff;
+  text-align: left;
+  font: 400 16px/1.5 Space,sans-serif;
+}
+.teapot-story::backdrop { background: #050713cc; backdrop-filter: blur(6px); }
+.teapot-story > div { padding: clamp(20px,4vw,36px); }
+.portfolio .teapot-story h2 { font-size: 30px; letter-spacing: -.04em; margin: 9px 0; }
+.portfolio .teapot-story p { color: #c9cbe0; margin: 16px 0; }
+.portfolio .teapot-story a,.teapot-story small { color: #bbb6ff; }
+.teapot-story small { font: 12px IBM,monospace; letter-spacing: 1px; }
+.portfolio .sculpture .teapot-story button { top: 12px; right: 12px; bottom: auto; }
+body:has(.teapot-story[open]) { overflow: hidden; }
+@media (max-width: 960px) {
+  .portfolio .sculpture .teapot-label[aria-haspopup] { top: 0; height: 36px; font-size: 11px; }
+}
+.ide .sculpture .teapot-label[aria-haspopup] { top: 0; height: 32px; font-size: 11px; }

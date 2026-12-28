@@ -1,6 +1,7 @@
+import { useLanguage } from "../../Language";
 import "./contactMe.css";
 
-const contacts = [
+export const contacts = [
   {
     label: "email",
     value: "dambroskic@hotmail.com",
@@ -21,8 +22,8 @@ const contacts = [
   },
   {
     label: "linkedin",
-    value: "linkedin.com/in/thiago-dambroski",
-    href: "https://linkedin.com/in/thiago-dambroski",
+    value: "linkedin.com/in/thiago-dambroski-516a43211",
+    href: "https://linkedin.com/in/thiago-dambroski-516a43211",
     external: true,
   },
   {
@@ -31,19 +32,14 @@ const contacts = [
     href: "https://www.youtube.com/@thiagodambroski5666",
     external: true,
   },
-  {
-    label: "upwork",
-    value: "upwork.com",
-    href: "https://www.upwork.com/freelancers/~01e0c744d6b49b8eb6",
-    external: true,
-  },
 ];
 
 function ContactMe() {
+  const { t } = useLanguage();
   return (
-    <div className="contact-dock">
+    <footer id="contact" className="contact-dock">
       <div className="dock-container">
-        <div className="dock-title">$ contact</div>
+        <div className="dock-title">{t("Get in touch", "Contactos")}</div>
 
         <div className="dock-grid">
           {contacts.map((item) => (
@@ -61,7 +57,7 @@ function ContactMe() {
           ))}
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 

@@ -1,62 +1,44 @@
-import { useEffect, useState } from "react";
-import "./home.css";
+import { useLanguage } from "../Language";
+import { ArrowRight } from "lucide-react";
+import Knot from "./Knot";
 
-function HomePage() {
-  const text = "THIAGO DAMBROSKI";
-  const [displayText, setDisplayText] = useState("");
-  const [index, setIndex] = useState(0);
+import react from "../assets/images/icon/programs icon/react.png";
+import java from "../assets/images/icon/programs icon/java.png";
+import spring from "../assets/images/icon/programs icon/spring-icon.png";
+import ts from "../assets/images/icon/programs icon/ts.png";
+import mysql from "../assets/images/icon/programs icon/mysql.png";
+import git from "../assets/images/icon/programs icon/git.png";
 
-  const [showCursor, setShowCursor] = useState(true);
-  const [finished, setFinished] = useState(false);
+export const stack = { React: react, TypeScript: ts, Java: java, "Spring Boot": spring, MySQL: mysql, Git: git };
 
-  useEffect(() => {
-    if (index < text.length) {
-      const timer = setTimeout(() => {
-        setDisplayText((prev) => prev + text[index]);
-        setIndex((prev) => prev + 1);
-      }, 60);
+export default function HomePage() {
+  const { t, cv, cvName, letter, letterName } = useLanguage();
 
-      return () => clearTimeout(timer);
-    } else {
-      setFinished(true);
-    }
-  }, [index, text]);
-
-  useEffect(() => {
-    const cursor = setInterval(() => {
-      setShowCursor((prev) => !prev);
-    }, 500);
-
-    return () => clearInterval(cursor);
-  }, []);
 
   return (
-  <div className="page-home">
-    <div className="home-content">
-      
-      <div className="home-header">
-        <div className="window-controls">
-          <span className="dot red"></span>
-          <span className="dot yellow"></span>
-          <span className="dot green"></span>
+    <div className="intro">
+      <div className="hero">
+        <div className="identity">
+          <div className="availability"><i /> {t("Open to opportunities", "Disponível para novos desafios")}</div>
+          <h1>Thiago<br /><span>Dambroski</span></h1>
+          <p>{t("Full-stack developer", "Programador full-stack")} <span>{t("based in Lisbon, Portugal.", "em Lisboa, Portugal.")}</span></p>
+          <div className="actions">
+            <a href="#projects">{t("View projects", "Ver projetos")} <ArrowRight size={17} /></a>
+            <a href={cv} download={cvName}>{t("Download CV", "Descarregar CV")}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </svg>
+            </a>
+          </div>
+          <div className="letter-link"><a href={letter} download={letterName}>{t("Cover letter", "Carta de apresentação")} <small>PDF</small></a></div>
         </div>
-        <span>home.system</span>
+        <Knot />
       </div>
-
-      <div className="home-body">
-        <h1 className="home-title">
-          {displayText}
-          <span className="cursor">{showCursor && "|"}</span>
-        </h1>
-
-        <h2 className={`home-subtitle ${finished ? "visible" : ""}`}>
-          Full-stack Developer
-        </h2>
+      <div className="stack">
+        {Object.entries(stack).map(([name, icon]) => (
+          <span key={name}><img src={icon} alt="" />{name}</span>
+        ))}
       </div>
-
     </div>
-  </div>
-);
+  );
 }
-
-export default HomePage;

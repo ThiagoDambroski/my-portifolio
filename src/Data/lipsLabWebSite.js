@@ -10,7 +10,7 @@ const lipsLabWebSite = {
   id: 7,
   title: "Lips Lab Website | React",
   description:
-    "This production website was developed for Lips Lab, a Lisbon-based cosmetics studio specializing in personalized lip products. I built the React front end and interactive customization journey, guiding users through product bases, colors, aromas, essences, additives, glitter, engraving, and packaging choices. The result combines a distinctive brand identity with responsive, user-friendly flows that bring the in-store personalization experience online.",
+    "I built a React and TypeScript storefront where shoppers preview lipstick and gloss colours in real time. I connected Shopify through GraphQL to check stock, create carts and start checkout.",
   images: [
     lipGlossCustomizer,
     experienceSelection,
