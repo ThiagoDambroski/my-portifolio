@@ -4,11 +4,6 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
-.sculpture[data-paused="false"] canvas {
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
-}
-.sculpture[data-paused="false"] canvas:active { cursor: grabbing; }
 .knot-hint {
   position: absolute;
   bottom: 1%;
@@ -20,7 +15,6 @@
   font: 12px IBM, monospace;
   color: #b7b9d1;
 }
-.knot-hint span:last-child { display: none; }
 .ide .knot-hint { display: none; }
 .overview .artwork .sculpture button,
 .overview .artwork .tones { height: 40px; bottom: 1%; }
@@ -28,8 +22,6 @@
 .overview .artwork .tones { right: 46px; }
 .overview .artwork .tones button { padding: 12px 10px; }
 @media (pointer: coarse) {
-  .knot-hint span:first-child { display: none; }
-  .knot-hint span:last-child { display: inline; }
   .overview .artwork .tones button { padding: 14px 13px; }
   .overview .artwork .sculpture button { width: 44px; height: 44px; }
   .overview .artwork .tones, .knot-hint { height: 44px; }
@@ -86,3 +78,16 @@ body:has(.teapot-story[open]) { overflow: hidden; }
   .portfolio .sculpture .teapot-label[aria-haspopup] { top: 0; height: 36px; font-size: 11px; }
 }
 .ide .sculpture .teapot-label[aria-haspopup] { top: 0; height: 32px; font-size: 11px; }
+.teapot-surface {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(39% 20%, 58% 20%, 60% 26%, 73% 31%, 78% 39%, 86% 20%, 100% 20%, 100% 55%, 80% 65%, 69% 81%, 30% 81%, 20% 67%, 2% 55%, 2% 33%, 24% 31%, 36% 26%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.teapot-surface:active { cursor: grabbing; }
+.sculpture[data-paused="true"] .teapot-surface { pointer-events: none; }
+.sculpture[data-airborne="true"] .teapot-label { visibility: hidden; }

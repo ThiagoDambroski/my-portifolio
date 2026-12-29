@@ -20,13 +20,18 @@ function sample(patch, u, v, lid) {
 export function makeMesh(steps) {
   const vertices = [];
   const faces = [];
+  const handle = [];
+  let tip;
   const weights = Array.from({ length: steps + 1 }, (_, i) => basis(i / steps));
   patches.forEach((patch, index) => {
     const lid = index >= 20 && index < 28;
     const start = vertices.length;
     for (let row = 0; row <= steps; row++) {
       for (let col = 0; col <= steps; col++) {
-        vertices.push(sample(patch, weights[col], weights[row], lid));
+        const point = sample(patch, weights[col], weights[row], lid);
+        vertices.push(point);
+        if (index >= 12 && index <= 15) handle.push(point);
+        if (index === 18 && col === steps && row === Math.round(steps / 2)) tip = point;
         if (!row || !col) continue;
         const i = start + row * (steps + 1) + col;
         faces.push({
@@ -36,7 +41,7 @@ export function makeMesh(steps) {
       }
     }
   });
-  return { vertices, faces };
+  return { vertices, faces, handle, tip };
 }
 
 export function paintMesh(ctx, mesh) {

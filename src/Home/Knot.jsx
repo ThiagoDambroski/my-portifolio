@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import "./knot.css";
 
+import { createWater } from "./teapotWater";
 import TeapotStory from "./TeapotStory";
 import { makeMesh, paintMesh } from "./teapotMesh";
 
@@ -34,13 +35,67 @@ export default function Knot() {
   const { t } = useLanguage();
   const ref = useRef(null);
   const elapsed = useRef(0);
+  const surfaceRef = useRef(null);
   const [paused, setPaused] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const surface = surfaceRef.current;
+    const sculpture = canvas.parentElement;
     let mesh;
+    let turning = false, rotation = 0, startAngle = 0;
+    let water = createWater();
+
+    function hitsHandle() {
+      const margin = 0.31;
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      for (const point of mesh.handle) {
+        left = Math.min(left, point.sx);
+        right = Math.max(right, point.sx);
+        top = Math.min(top, point.sy);
+        bottom = Math.max(bottom, point.sy);
+        if ((point.sx - x) ** 2 + (point.sy - y) ** 2 < margin ** 2) return true;
+      }
+      return x >= left && x <= right - 0.28 && y >= top && y <= bottom;
+    }
+
+    let lifting = false, flight = null;
+    let lift = 0, slide = 0, tilt = 0;
+
+    function resetLid() {
+      lifting = false;
+      flight = null;
+      lift = slide = tilt = 0;
+      delete sculpture.dataset.airborne;
+    }
+
+    function pullLid() {
+      slide = 2.25 * Math.tanh((x - anchorX) / 2.25);
+      lift = 1.4 * Math.tanh(Math.max(0, anchorY - y) / 1.4) + Math.abs(slide) * 0.15;
+      tilt = slide * 0.12;
+    }
+
+    function updateLid(dt) {
+      if (lifting) pullLid();
+      if (!flight) return;
+      flight.time += dt;
+      const progress = flight.time / flight.duration;
+      if (progress < 1) {
+        const arc = 4 * progress * (1 - progress);
+        const remaining = 1 - progress;
+        lift = flight.height * remaining + flight.rise * arc;
+        slide = flight.offset * remaining + flight.drift * arc;
+        tilt = flight.angle * remaining + flight.drift * sin(progress * Math.PI * 2) * 0.52;
+      } else {
+        const landed = flight.time - flight.duration;
+        slide = tilt = 0;
+        lift = 0.32 * Math.exp(-7 * landed) * Math.abs(sin(landed * 19));
+        if (landed >= 0.48) resetLid();
+      }
+    }
+
     let frame, last, visible = false;
     let pointer = null, hovering = false;
     let x = 0, y = 0, anchorX = 0, anchorY = 0;
@@ -48,7 +103,11 @@ export default function Knot() {
     const pullX = spring(), pullY = spring(), press = spring();
 
     function draw(dt) {
-      const held = pointer !== null;
+      updateLid(dt);
+      const target = turning ? Math.max(-0.55, Math.min(1.02, startAngle + (anchorY - y) * 0.48)) : 0;
+      rotation += (target - rotation) * (1 - Math.exp(-dt * (turning ? 20 : 7)));
+      const pouring = Math.min(1, Math.max(0, rotation / 0.51));
+      const held = pointer !== null && !lifting && !turning;
       const dragX = pullX(held ? 2.8 * Math.tanh((x - anchorX) / 2.8) : 0, dt, held);
       const dragY = pullY(held ? 2.8 * Math.tanh((y - anchorY) / 2.8) : 0, dt, held);
       const pressure = press(held ? 1 : 0, dt, held);
@@ -62,7 +121,7 @@ export default function Knot() {
       const t = elapsed.current;
       const yaw = 0.52 * sin(t * 0.62 + 0.48);
       const pitch = 0.32 + 0.11 * sin(t * 0.75);
-      const roll = 0.055 * sin(t * 0.87);
+      const roll = 0.055 * sin(t * 0.87) + rotation;
       const cy = cos(yaw), syaw = sin(yaw), cp = cos(pitch), sp = sin(pitch);
       const cr = cos(roll), sr = sin(roll);
       const scale = canvas.width / span;
@@ -70,15 +129,22 @@ export default function Knot() {
       ctx.clearRect(-5, -5, 10, 10);
       const float = 0.095 * sin(t * 1.35);
       const bounce = wave * Math.abs(sin(waveAge * 11)) * 0.48;
+      const lidCos = cos(tilt), lidSin = sin(tilt);
       for (const point of mesh.vertices) {
         const u = point.x * cy - point.y * syaw;
         const v = point.y * cy + point.x * syaw;
         const z = (point.z - 1.55) * 1.12 + (point.lid ? bounce : 0);
         const height = z * cp + v * sp;
         point.depth = z * sp - v * cp;
-        const zoom = 1.17 / (1 - point.depth * 0.035);
-        let sx = (u * cr + height * sr) * zoom - 0.16;
-        let sy = (u * sr - height * cr) * zoom + float;
+        const zoom = (1.17 - 0.24 * pouring) / (1 - point.depth * 0.035);
+        let sx = (u * cr + height * sr) * zoom - 0.16 - 0.45 * pouring;
+        let sy = (u * sr - height * cr) * zoom + float - 0.24 * pouring;
+        if (point.lid && (lifting || flight)) {
+          const dx = sx + 0.16, dy = sy + 1.2 - float;
+          point.sx = dx * lidCos - dy * lidSin - 0.16 + slide;
+          point.sy = dx * lidSin + dy * lidCos - 1.2 + float - lift;
+          continue;
+        }
         if (intensity > 0.005) {
           const dx = sx - hoverX, dy = sy - hoverY;
           const bulge = 0.49 * intensity * Math.exp(-(dx * dx + dy * dy) / 1.55);
@@ -102,10 +168,11 @@ export default function Knot() {
         point.sy = bounded(sy);
       }
       paintMesh(ctx, mesh);
+      water(ctx, mesh.tip, rotation, dt);
     }
 
     function animate(now) {
-      const active = hovering || pointer !== null || waveAge < 1.4;
+      const active = Math.abs(rotation) > 0.002 || flight || hovering || pointer !== null || waveAge < 1.4;
       if (!last || now - last >= (active ? 14 : 32)) {
         const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
         last = now;
@@ -125,7 +192,19 @@ export default function Knot() {
       if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
       position(event);
       pointer = event.pointerId;
-      canvas.setPointerCapture(pointer);
+      lifting = !flight && mesh.vertices.some(point =>
+        point.lid && (point.sx - x) ** 2 + (point.sy - y) ** 2 < 0.085
+      );
+      turning = !lifting && hitsHandle();
+      if (turning) {
+        startAngle = rotation;
+        intensity = 0;
+      }
+      if (lifting) {
+        sculpture.dataset.airborne = "true";
+        intensity = 0;
+      }
+      surface.setPointerCapture(pointer);
       anchorX = x;
       anchorY = y;
       waveAge = 2;
@@ -142,6 +221,31 @@ export default function Knot() {
       if (pointer !== event.pointerId) return;
       pointer = null;
       hovering = false;
+      if (turning) {
+        turning = false;
+        return;
+      }
+      if (lifting) {
+        if (event.type !== "pointerup") {
+          resetLid();
+          return;
+        }
+        position(event);
+        pullLid();
+        lifting = false;
+        if (Math.hypot(x - anchorX, y - anchorY) < 0.11) {
+          resetLid();
+          waveAge = 0;
+          return;
+        }
+        flight = {
+          time: 0, height: lift, offset: slide, angle: tilt,
+          duration: 0.78 + 0.13 * lift,
+          rise: 1.77 - 0.61 * lift,
+          drift: Math.abs(slide) < 0.12 ? 0.36 : 0.85 * Math.tanh(slide)
+        };
+        return;
+      }
       waveAge = event.type === "pointerup" ? 0 : 2;
     }
 
@@ -164,6 +268,10 @@ export default function Knot() {
       } else {
         hovering = false;
         pointer = null;
+        turning = false;
+        rotation = 0;
+        water = createWater();
+        resetLid();
       }
     }
 
@@ -181,14 +289,15 @@ export default function Knot() {
       pointercancel: release, lostpointercapture: release, pointerleave: leave
     };
     if (!paused) {
-      for (const [name, handler] of Object.entries(events)) canvas.addEventListener(name, handler);
+      for (const [name, handler] of Object.entries(events)) surface.addEventListener(name, handler);
     }
     return () => {
       cancelAnimationFrame(frame);
       viewport.disconnect();
       dimensions.disconnect();
       document.removeEventListener("visibilitychange", schedule);
-      for (const [name, handler] of Object.entries(events)) canvas.removeEventListener(name, handler);
+      resetLid();
+      for (const [name, handler] of Object.entries(events)) surface.removeEventListener(name, handler);
     };
   }, [paused]);
 
@@ -196,9 +305,7 @@ export default function Knot() {
     <div className="sculpture" data-paused={paused}>
       <TeapotStory/>
       <canvas ref={ref} width="600" height="600" role="img" aria-label={t("Interactive Utah Teapot", "Bule do Utah interativo")} />
-      {!paused && <div className="knot-hint" aria-hidden="true">
-        <span>{t("Drag to stretch", "Arraste para esticar")}</span><span>{t("Tap or drag", "Toque ou arraste")}</span>
-      </div>}
+      <div className="teapot-surface" ref={surfaceRef} aria-hidden="true" />
       <button onClick={() => setPaused(!paused)} aria-label={paused ? t("Play animation", "Iniciar animação") : t("Pause animation", "Pausar animação")}>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d={paused ? "M4 2L14 8L4 14Z" : "M4 2h3v12H4zM9 2h3v12H9z"} />
